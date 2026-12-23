@@ -2,11 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}document.documentElement.style.scrollBehavior='auto';addEventListener('DOMContentLoaded',function(){scrollTo(0,0)});addEventListener('pageshow',function(){scrollTo(0,0)});</script>
+<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}document.documentElement.style.scrollBehavior='auto';['touchstart','wheel','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){window.yaNavega=true},{passive:true,once:true})});addEventListener('DOMContentLoaded',function(){if(!window.yaNavega)scrollTo(0,0)});addEventListener('pageshow',function(){if(!window.yaNavega)scrollTo(0,0)});</script>
+<script>
+/* Idioma inicial: ?lang=en|es en el enlace > última elección del visitante > español */
+(function(){
+  var l=new URLSearchParams(location.search).get('lang');
+  if(l!=='en'&&l!=='es')try{l=localStorage.getItem('idioma')}catch(e){}
+  if(l!=='en')return;
+  var h=document.documentElement;h.lang='en';
+  h.classList.add('traduciendo'); /* evita ver un instante el texto en español */
+  addEventListener('DOMContentLoaded',function(){h.classList.remove('traduciendo')});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#003020">
-<title>Zacapa Floral — Diseño y Producción de Eventos | Sonsonate & San Salvador</title>
-<meta name="description" content="Zacapa Floral: decoración floral y producción integral de eventos en Sonsonate y San Salvador. Bodas, XV años, eventos corporativos y religiosos. Cotiza por WhatsApp.">
+<title data-en="Zacapa Floral — Event Design & Production | Sonsonate & San Salvador">Zacapa Floral — Diseño y Producción de Eventos | Sonsonate & San Salvador</title>
+<meta name="description" content="Zacapa Floral: decoración floral y producción integral de eventos en Sonsonate y San Salvador. Bodas, XV años, eventos corporativos y religiosos. Cotiza por WhatsApp." data-en-content="Zacapa Floral: floral décor and full event production in Sonsonate and San Salvador, El Salvador. Weddings, quinceañeras, corporate and religious events. Get a quote on WhatsApp.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="canonical" href="https://www.zacapafloral.com/">
@@ -59,7 +70,9 @@
   --sans:'Montserrat',Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-anchor:none}
+html{scroll-behavior:smooth;overflow-anchor:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.traduciendo body{visibility:hidden}
+a,button,input{touch-action:manipulation}
 body{overflow-anchor:none}
 body{background:var(--verde);color:var(--champ);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
 ::selection{background:var(--oro);color:var(--noche)}
@@ -86,10 +99,11 @@ section{position:relative;padding:100px 0}
 header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.4s;padding:14px 0}
 header.solido{background:rgba(0,26,11,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea);padding:8px 0}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.nav > a{display:flex;align-items:center;line-height:0}
+.nav > a{display:flex;align-items:center;line-height:0;flex:0 0 auto}
+.nav > .btn-oro{line-height:1.7;padding:12px 22px;letter-spacing:.16em}
 .nav > a picture,.hero > picture,footer picture{display:contents}
 .logo-nav{height:52px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
-.nav-links{display:flex;gap:30px;list-style:none;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.nav-links{display:flex;gap:22px;list-style:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .nav-links a{position:relative;padding:6px 0;transition:.3s}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--oro);transition:.35s}
 .nav-links a:hover{color:var(--oro)}
@@ -98,11 +112,16 @@ header.solido{background:rgba(0,26,11,.92);-webkit-backdrop-filter:blur(12px);ba
 .btn-oro:hover{background:transparent;color:var(--oro);box-shadow:0 0 24px rgba(214,163,66,.35)}
 .btn-linea{display:inline-block;background:transparent;color:var(--champ);font-weight:500;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 34px;border:1px solid var(--bronce);border-radius:2px;transition:.35s}
 .btn-linea:hover{border-color:var(--oro);color:var(--oro)}
+.idioma{display:flex;flex:0 0 auto;border:1px solid var(--bronce);border-radius:30px;overflow:hidden}
+.idioma button{background:none;border:none;color:var(--champ);font-family:var(--sans);font-weight:500;font-size:.72rem;letter-spacing:.08em;min-width:38px;height:36px;cursor:pointer;transition:.3s}
+.idioma button[aria-pressed="true"]{background:var(--oro);color:var(--noche);font-weight:600}
+.idioma button:focus-visible{outline:2px solid var(--champ);outline-offset:-3px}
 .hamb{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
 .hamb span{display:block;width:26px;height:2px;background:var(--oro);transition:.3s}
 
 /* ---------- héroe ---------- */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;
+/* position+overflow: los pétalos se recortan aquí y no ensanchan la página en celulares */
+.hero{position:relative;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;
 background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transparent 60%),radial-gradient(900px 500px at 50% 110%,rgba(202,3,39,.05),transparent 60%),linear-gradient(180deg,var(--noche) 0%,var(--verde) 78%)}
 .hero-logo{width:min(320px,62vw);height:auto;filter:drop-shadow(0 18px 50px rgba(0,0,0,.6));animation:aparecer 1.4s ease both}
 .hero-eslogan{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.7rem,4.6vw,3.1rem);color:var(--champ);margin:30px 0 14px;animation:aparecer 1.4s .35s ease both;line-height:1.35;letter-spacing:.01em;text-transform:none;text-wrap:balance}
@@ -147,7 +166,7 @@ background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transpar
 .tab{background:none;border:1px solid var(--bronce);color:var(--champ);font-family:var(--sans);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;padding:12px 26px;border-radius:30px;cursor:pointer;transition:.3s}
 .tab:hover{border-color:var(--oro);color:var(--oro)}
 .tab.activo{background:var(--oro);color:var(--noche);border-color:var(--oro);font-weight:600}
-.grid-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.grid-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
 .foto{position:relative;overflow:hidden;border-radius:8px;border:1px solid var(--linea);cursor:zoom-in;aspect-ratio:4/5;background:var(--noche)}
 .foto.h{width:100%}
 /* fotos horizontales (ambientaciones): se muestran completas y ocupan 2 columnas */
@@ -191,7 +210,7 @@ background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transpar
 }
 
 /* ---------- paquetes ---------- */
-.paq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;align-items:stretch}
+.paq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px;align-items:stretch}
 .paq{background:linear-gradient(170deg,rgba(214,163,66,.07),rgba(0,26,11,.35));border:1px solid var(--linea);border-radius:12px;padding:44px 34px;text-align:center;display:flex;flex-direction:column;transition:.4s;position:relative;overflow:hidden}
 .paq::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--oro),transparent);opacity:0;transition:.4s}
 .paq:hover{transform:translateY(-10px);border-color:var(--bronce);box-shadow:0 30px 60px rgba(0,0,0,.45)}
@@ -213,7 +232,7 @@ background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transpar
 .videos{background:var(--noche)}
 .vid-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 @media(max-width:820px){
-  .vid-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .vid-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 }
 @media(max-width:560px){
   .vid-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}
@@ -248,7 +267,7 @@ background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transpar
 .duo p{font-size:.92rem;color:var(--humo)}
 .duo .firma{font-family:var(--script);color:var(--oro);font-size:1.9rem;margin-top:20px}
 .duo-foto{border:1px solid var(--bronce);border-radius:12px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(1.5deg)}
-.mvv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-bottom:60px}
+.mvv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-bottom:60px}
 .mvv-card{border:1px solid var(--linea);border-radius:12px;padding:36px 32px;background:rgba(0,26,11,.4)}
 .mvv-card h3{color:var(--oro);font-size:1rem;margin-bottom:12px}
 .mvv-card p{font-size:.87rem;color:var(--humo)}
@@ -261,19 +280,20 @@ background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transpar
 
 /* ---------- ambiente ---------- */
 .ambiente{background:var(--noche)}
-.amb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.amb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
 .amb{border-left:2px solid var(--oro);padding:22px 24px;background:linear-gradient(90deg,rgba(214,163,66,.06),transparent)}
 .amb b{display:block;font-family:var(--serif);letter-spacing:.2em;font-size:.78rem;color:var(--oro);text-transform:uppercase;margin-bottom:8px}
 .amb span{font-size:.82rem;color:var(--humo)}
 
 /* ---------- testimonios ---------- */
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 .testi{border:1px solid var(--linea);border-radius:12px;padding:40px 32px;background:rgba(0,26,11,.4);position:relative}
 .testi::before{content:"“";position:absolute;top:6px;left:20px;font-family:var(--script);font-size:5rem;color:rgba(214,163,66,.25)}
 .testi p{font-size:.92rem;color:var(--champ);font-style:italic;margin-bottom:22px;position:relative;z-index:1}
 .testi .estrellas{color:var(--oro);letter-spacing:6px;font-size:.8rem;margin-bottom:14px}
 .testi b{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--humo)}
 .testi.destacada{border-color:var(--bronce)}
+html[lang="en"] .testi.destacada::after{content:"True story ♥"}
 .testi.destacada::after{content:"Historia real ♥";position:absolute;top:-12px;right:22px;background:var(--carmesi);color:#fff;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;padding:5px 14px;border-radius:20px}
 
 /* ---------- configurador ---------- */
@@ -296,7 +316,8 @@ background:radial-gradient(1100px 600px at 50% 18%,rgba(214,163,66,.10),transpar
 .conf-resumen p{font-size:.9rem;color:var(--champ);margin-bottom:4px}
 .conf-resumen .ver{color:var(--oro);font-family:var(--serif);letter-spacing:.1em}
 .conf-resumen small{color:var(--humo);display:block;margin-bottom:20px;font-size:.72rem}
-.conf-input{width:100%;margin-top:14px;background:rgba(0,26,11,.5);border:1px solid var(--bronce);border-radius:8px;color:var(--champ);font-family:var(--sans);font-size:.86rem;padding:13px 18px;outline:none;transition:.3s}
+/* 16px mínimo: con menos, iPhone hace zoom solo al tocar el campo */
+.conf-input{width:100%;margin-top:14px;background:rgba(0,26,11,.5);border:1px solid var(--bronce);border-radius:8px;color:var(--champ);font-family:var(--sans);font-size:16px;padding:13px 18px;outline:none;transition:.3s}
 .conf-input:focus{border-color:var(--oro);box-shadow:0 0 16px rgba(214,163,66,.2)}
 .conf-input::placeholder{color:rgba(244,212,148,.4)}
 
@@ -333,7 +354,6 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
   .paq-grid{grid-template-columns:repeat(2,1fr)}
   .grid-fotos{grid-template-columns:repeat(2,1fr)}
   .vid-grid{grid-template-columns:repeat(3,1fr)}
-  .nav-links{gap:16px;font-size:.64rem}
   .cinta img,.cinta picture{height:150px}
   .duo{gap:36px}
   .hero-logo{width:min(280px,50vw)}
@@ -345,26 +365,38 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
   .paq:hover,.vid:hover,.valor:hover{transform:none}
   .cinta-track{animation-duration:30s}
   .fab{animation:none}
+  .foto:hover img,.vid:hover .vid-bg img{transform:none}
 }
 
 /* ---------- responsive ---------- */
+/* menú desplegable: se recorta en vez de esperar fuera de la pantalla */
+@media(max-width:1180px){
+  .nav-links{position:fixed;top:0;right:0;height:100vh;height:100dvh;overflow-y:auto;width:min(300px,80vw);background:var(--noche);flex-direction:column;padding:100px 40px 40px;gap:26px;clip-path:inset(0 0 0 100%);visibility:hidden;transition:.4s;border-left:1px solid var(--linea);font-size:.85rem}
+  .nav-links.abierto{clip-path:inset(0);visibility:visible}
+  .hamb{display:flex;z-index:110}
+  .idioma{margin-left:auto;z-index:110}
+  .hamb.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamb.x span:nth-child(2){opacity:0}
+  .hamb.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 @media(max-width:900px){
   .duo,.cont-grid{grid-template-columns:1fr;gap:34px}
   .duo-foto{max-width:420px;margin:0 auto}
 }
 @media(max-width:768px){
   section{padding:70px 0}
-  .nav-links{position:fixed;top:0;right:0;height:100vh;width:min(300px,80vw);background:var(--noche);flex-direction:column;padding:100px 40px;gap:26px;transform:translateX(100%);transition:.4s;border-left:1px solid var(--linea);font-size:.85rem}
-  .nav-links.abierto{transform:none}
-  .hamb{display:flex;z-index:110}
-  .hamb.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .hamb.x span:nth-child(2){opacity:0}
-  .hamb.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .nav .btn-oro{display:none}
+  .nav{gap:12px}
   .conf-box{padding:38px 24px}
   .pasos::before{left:24px}
   .paso{gap:20px}
   .paso-num{flex-basis:48px;height:48px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 18px}
+  .logo-nav{height:42px}
+  .btn-oro,.btn-linea{padding:15px 22px;letter-spacing:.16em}
+  .kicker{letter-spacing:.34em}
 }
 </style>
 </head>
@@ -375,29 +407,33 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
   <div class="wrap nav">
     <a href="#inicio"><picture><source srcset="img/logo-horizontal.webp" type="image/webp"><img src="img/logo-horizontal.png" alt="Zacapa Floral" class="logo-nav" width="1320" height="400"></picture></a>
     <ul class="nav-links" id="menu">
-      <li><a href="#transformacion">Transformación</a></li>
-      <li><a href="#galeria">Galería</a></li>
-      <li><a href="#paquetes">Paquetes</a></li>
-      <li><a href="#proceso">Proceso</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#transformacion" data-en="Transformation">Transformación</a></li>
+      <li><a href="#galeria" data-en="Gallery">Galería</a></li>
+      <li><a href="#paquetes" data-en="Packages">Paquetes</a></li>
+      <li><a href="#proceso" data-en="Process">Proceso</a></li>
+      <li><a href="#nosotros" data-en="About">Nosotros</a></li>
+      <li><a href="#contacto" data-en="Contact">Contacto</a></li>
     </ul>
-    <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20la%20decoraci%C3%B3n%20de%20mi%20evento." target="_blank" rel="noopener">Cotizar evento</a>
-    <button class="hamb" id="hamb" aria-label="Menú"><span></span><span></span><span></span></button>
+    <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20la%20decoraci%C3%B3n%20de%20mi%20evento." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%E2%80%99d%20like%20a%20quote%20for%20my%20event%20d%C3%A9cor." target="_blank" rel="noopener" data-en="Get a quote">Cotizar evento</a>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-idioma="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button class="hamb" id="hamb" aria-label="Menú" data-en-aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <!-- ============ HÉROE ============ -->
 <div class="hero" id="inicio">
   <div id="petalos" aria-hidden="true"></div>
-  <picture><source srcset="img/logo-principal.webp" type="image/webp"><img src="img/logo-principal.png" alt="Logo Zacapa Floral" class="hero-logo" width="1200" height="1183" fetchpriority="high"></picture>
-  <h1 class="hero-eslogan">No decoramos espacios;<br><em>transformamos emociones en recuerdos</em></h1>
-  <p class="hero-sub">Alta floristería y diseño floral para bodas, XV años, celebraciones familiares, eventos corporativos y religiosos. Creamos ambientaciones y experiencias personalizadas que hacen de cada ocasión un momento extraordinario.</p>
+  <picture><source srcset="img/logo-principal.webp" type="image/webp"><img src="img/logo-principal.png" alt="Logo Zacapa Floral" data-en-alt="Zacapa Floral logo" class="hero-logo" width="1200" height="1183" fetchpriority="high"></picture>
+  <h1 class="hero-eslogan" data-en="We don’t decorate spaces;<br><em>we turn emotions into memories</em>">No decoramos espacios;<br><em>transformamos emociones en recuerdos</em></h1>
+  <p class="hero-sub" data-en="Fine floristry and floral design for weddings, quinceañeras, family celebrations, and corporate and religious events. We create personalized settings and experiences that make every occasion extraordinary.">Alta floristería y diseño floral para bodas, XV años, celebraciones familiares, eventos corporativos y religiosos. Creamos ambientaciones y experiencias personalizadas que hacen de cada ocasión un momento extraordinario.</p>
   <div class="hero-ctas">
-    <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20la%20decoraci%C3%B3n%20de%20mi%20evento." target="_blank" rel="noopener">Cotiza tu evento por WhatsApp</a>
-    <a class="btn-linea" href="#transformacion">Ver la transformación</a>
+    <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20la%20decoraci%C3%B3n%20de%20mi%20evento." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%E2%80%99d%20like%20a%20quote%20for%20my%20event%20d%C3%A9cor." target="_blank" rel="noopener" data-en="Get your quote on WhatsApp">Cotiza tu evento por WhatsApp</a>
+    <a class="btn-linea" href="#transformacion" data-en="See the transformation">Ver la transformación</a>
   </div>
-  <div class="scroll-hint">Desliza</div>
+  <div class="scroll-hint" data-en="Scroll">Desliza</div>
 </div>
 
 <!-- ============ CINTA DE TRABAJOS ============ -->
@@ -408,7 +444,7 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ MANIFIESTO ============ -->
 <section class="manifiesto centro">
   <div class="wrap">
-    <h2 class="mani-texto reveal">No decoramos espacios;<br><em>transformamos emociones en recuerdos</em>
+    <h2 class="mani-texto reveal" data-en="We don’t decorate spaces;<br><em>we turn emotions into memories</em> <span class='mani-rosa'>✦</span>">No decoramos espacios;<br><em>transformamos emociones en recuerdos</em>
     <span class="mani-rosa">✦</span></h2>
   </div>
 </section>
@@ -416,28 +452,28 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ ANTES / DESPUÉS ============ -->
 <section id="transformacion">
   <div class="wrap">
-    <p class="kicker reveal">La transformación</p>
-    <h2 class="titulo-seccion reveal">Arrastra y mira lo que hacemos</h2>
-    <p class="sub-seccion reveal">Así convertimos un salón común en el espacio que tú imaginaste. Desliza el divisor dorado.</p>
+    <p class="kicker reveal" data-en="The transformation">La transformación</p>
+    <h2 class="titulo-seccion reveal" data-en="Drag to see what we do">Arrastra y mira lo que hacemos</h2>
+    <p class="sub-seccion reveal" data-en="This is how we turn an ordinary hall into the space you imagined. Slide the gold divider.">Así convertimos un salón común en el espacio que tú imaginaste. Desliza el divisor dorado.</p>
     <div class="ba-frame reveal">
       <div class="ba" id="ba" style="--pos:50%">
-        <picture><source srcset="img/antes.webp" type="image/webp"><img src="img/antes.jpg" alt="Espacio antes de la decoración de Zacapa Floral"></picture>
-        <picture><source srcset="img/despues.webp" type="image/webp"><img src="img/despues.jpg" alt="Espacio después de la decoración de Zacapa Floral" class="despues"></picture>
-        <span class="ba-tag antes">Antes</span>
-        <span class="ba-tag desp">Después · Zacapa Floral</span>
+        <picture><source srcset="img/antes.webp" type="image/webp"><img src="img/antes.jpg" alt="Espacio antes de la decoración de Zacapa Floral" data-en-alt="Venue before Zacapa Floral’s décor"></picture>
+        <picture><source srcset="img/despues.webp" type="image/webp"><img src="img/despues.jpg" alt="Espacio después de la decoración de Zacapa Floral" data-en-alt="Venue after Zacapa Floral’s décor" class="despues"></picture>
+        <span class="ba-tag antes" data-en="Before">Antes</span>
+        <span class="ba-tag desp" data-en="After · Zacapa Floral">Después · Zacapa Floral</span>
         <div class="ba-handle"></div>
       </div>
     </div>
-    <p class="ba-nota reveal">Fotografías reales de uno de nuestros trabajos: así quedó el espacio tras la ambientación de Zacapa Floral.</p>
+    <p class="ba-nota reveal" data-en="Real photos from one of our events: this is how the space looked once Zacapa Floral had decorated it.">Fotografías reales de uno de nuestros trabajos: así quedó el espacio tras la ambientación de Zacapa Floral.</p>
   </div>
 </section>
 
 <!-- ============ GALERÍA ============ -->
 <section class="galeria" id="galeria">
   <div class="wrap">
-    <p class="kicker reveal">Nuestro trabajo</p>
-    <h2 class="titulo-seccion reveal">Galería de creaciones propias</h2>
-    <p class="sub-seccion reveal">Cada fotografía es un trabajo real de Zacapa Floral, organizado por categorías.</p>
+    <p class="kicker reveal" data-en="Our work">Nuestro trabajo</p>
+    <h2 class="titulo-seccion reveal" data-en="Gallery of our own creations">Galería de creaciones propias</h2>
+    <p class="sub-seccion reveal" data-en="Every photo shows real work by Zacapa Floral, organized by category.">Cada fotografía es un trabajo real de Zacapa Floral, organizado por categorías.</p>
     <div class="tabs reveal" id="tabsGaleria">
       <!-- Las categorías se generan automáticamente según las fotos disponibles -->
     </div>
@@ -445,8 +481,8 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
   </div>
 </section>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Vista ampliada">
-  <button class="cerrar" id="lbCerrar" aria-label="Cerrar">×</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Vista ampliada" data-en-aria-label="Enlarged view">
+  <button class="cerrar" id="lbCerrar" aria-label="Cerrar" data-en-aria-label="Close">×</button>
   <img id="lbImg" src="" alt="">
   <p class="pie" id="lbPie"></p>
 </div>
@@ -459,7 +495,7 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
         <h4 id="vmTitle"></h4>
         <p id="vmDesc"></p>
       </div>
-      <button class="video-modal__close" id="vmClose" aria-label="Cerrar video" type="button">×</button>
+      <button class="video-modal__close" id="vmClose" aria-label="Cerrar video" data-en-aria-label="Close video" type="button">×</button>
     </div>
     <div class="video-modal__ratio" id="vmRatio">
       <div id="videoContainer" style="position:absolute;inset:0"></div>
@@ -468,55 +504,55 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 </div>
 <section id="paquetes">
   <div class="wrap">
-    <p class="kicker reveal">Nuestros servicios</p>
-    <h2 class="titulo-seccion reveal">Elige cómo quieres vivir tu evento</h2>
-    <p class="sub-seccion reveal">Tres paquetes pensados para distintos momentos. Cada uno se personaliza según tu espacio, tu estilo y tu presupuesto — cotízalo sin compromiso.</p>
+    <p class="kicker reveal" data-en="Our services">Nuestros servicios</p>
+    <h2 class="titulo-seccion reveal" data-en="Choose how you want to experience your event">Elige cómo quieres vivir tu evento</h2>
+    <p class="sub-seccion reveal" data-en="Three packages designed for different moments. Each one is tailored to your space, your style and your budget — request a no-obligation quote.">Tres paquetes pensados para distintos momentos. Cada uno se personaliza según tu espacio, tu estilo y tu presupuesto — cotízalo sin compromiso.</p>
     <div class="paq-grid">
       <div class="paq reveal">
         <span class="paq-num">I.</span>
         <h3>Esencia Floral</h3>
-        <p class="paq-papel">Lo esencial, con alma</p>
+        <p class="paq-papel" data-en="The essentials, with soul">Lo esencial, con alma</p>
         <ul>
-          <li>Arreglo floral principal personalizado</li>
-          <li>Decoración del punto focal del evento</li>
-          <li>Detalles en globos y telas base</li>
-          <li>Montaje y desmontaje incluidos</li>
-          <li>Ideal para cumpleaños y celebraciones íntimas</li>
+          <li data-en="Personalized main floral arrangement">Arreglo floral principal personalizado</li>
+          <li data-en="Décor for the focal point of your event">Decoración del punto focal del evento</li>
+          <li data-en="Balloon accents and basic draping">Detalles en globos y telas base</li>
+          <li data-en="Setup and teardown included">Montaje y desmontaje incluidos</li>
+          <li data-en="Ideal for birthdays and intimate celebrations">Ideal para cumpleaños y celebraciones íntimas</li>
         </ul>
-        <a class="btn-linea" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20el%20paquete%20Esencia%20Floral." target="_blank" rel="noopener">Cotizar Esencia</a>
+        <a class="btn-linea" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20el%20paquete%20Esencia%20Floral." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%E2%80%99d%20like%20a%20quote%20for%20the%20Esencia%20Floral%20package." target="_blank" rel="noopener" data-en="Quote Esencia">Cotizar Esencia</a>
       </div>
       <div class="paq estrella reveal">
         <span class="paq-num">II.</span>
         <h3>Armonía Floral</h3>
-        <p class="paq-papel">El favorito · Coordinación completa</p>
+        <p class="paq-papel" data-en="The favorite · Full coordination">El favorito · Coordinación completa</p>
         <ul>
-          <li>Ambientación integral del salón</li>
-          <li>Centros de mesa y arreglos coordinados</li>
-          <li>Telas, drapeados y elementos decorativos</li>
-          <li>Coordinación directa antes y durante el evento</li>
-          <li>Ideal para XV años, bodas y graduaciones</li>
+          <li data-en="Complete venue décor">Ambientación integral del salón</li>
+          <li data-en="Coordinated centerpieces and arrangements">Centros de mesa y arreglos coordinados</li>
+          <li data-en="Fabrics, draping and decorative elements">Telas, drapeados y elementos decorativos</li>
+          <li data-en="Direct coordination before and during the event">Coordinación directa antes y durante el evento</li>
+          <li data-en="Ideal for quinceañeras, weddings and graduations">Ideal para XV años, bodas y graduaciones</li>
         </ul>
-        <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20el%20paquete%20Armon%C3%ADa%20Floral." target="_blank" rel="noopener">Cotizar Armonía</a>
+        <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20el%20paquete%20Armon%C3%ADa%20Floral." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%E2%80%99d%20like%20a%20quote%20for%20the%20Armon%C3%ADa%20Floral%20package." target="_blank" rel="noopener" data-en="Quote Armonía">Cotizar Armonía</a>
       </div>
       <div class="paq reveal">
         <span class="paq-num">III.</span>
         <h3>Legado Floral</h3>
-        <p class="paq-papel">Producción integral premium</p>
+        <p class="paq-papel" data-en="Premium full production">Producción integral premium</p>
         <ul>
-          <li>Producción y diseño completo del evento</li>
-          <li>Estructuras, arcos florales e iluminación LED</li>
-          <li>Mobiliario, mantelería y ambientación total</li>
-          <li>Equipo de montaje dedicado</li>
-          <li>Ideal para bodas, corporativos y grandes celebraciones</li>
+          <li data-en="Complete event design and production">Producción y diseño completo del evento</li>
+          <li data-en="Structures, floral arches and LED lighting">Estructuras, arcos florales e iluminación LED</li>
+          <li data-en="Furniture, linens and full décor">Mobiliario, mantelería y ambientación total</li>
+          <li data-en="Dedicated setup team">Equipo de montaje dedicado</li>
+          <li data-en="Ideal for weddings, corporate events and large celebrations">Ideal para bodas, corporativos y grandes celebraciones</li>
         </ul>
-        <a class="btn-linea" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20el%20paquete%20Legado%20Floral." target="_blank" rel="noopener">Cotizar Legado</a>
+        <a class="btn-linea" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20cotizar%20el%20paquete%20Legado%20Floral." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%E2%80%99d%20like%20a%20quote%20for%20the%20Legado%20Floral%20package." target="_blank" rel="noopener" data-en="Quote Legado">Cotizar Legado</a>
       </div>
       <div class="paq paq-prox reveal">
         <span class="paq-num">✦</span>
-        <h3>Alquiler de Mobiliario</h3>
-        <p class="paq-papel">Próximamente</p>
-        <p class="paq-prox-txt">Muy pronto podrás complementar tu evento con el alquiler de nuestro mobiliario.<br><br>Escríbenos y te avisaremos apenas esté disponible.</p>
-        <a class="btn-linea" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20av%C3%ADsenme%20cuando%20el%20servicio%20de%20alquiler%20de%20mobiliario%20est%C3%A9%20disponible." target="_blank" rel="noopener">Avísame cuando esté</a>
+        <h3 data-en="Furniture Rental">Alquiler de Mobiliario</h3>
+        <p class="paq-papel" data-en="Coming soon">Próximamente</p>
+        <p class="paq-prox-txt" data-en="Very soon you’ll be able to complement your event with our rental furniture.<br><br>Message us and we’ll let you know as soon as it’s available.">Muy pronto podrás complementar tu evento con el alquiler de nuestro mobiliario.<br><br>Escríbenos y te avisaremos apenas esté disponible.</p>
+        <a class="btn-linea" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20av%C3%ADsenme%20cuando%20el%20servicio%20de%20alquiler%20de%20mobiliario%20est%C3%A9%20disponible." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20please%20let%20me%20know%20when%20furniture%20rental%20is%20available." target="_blank" rel="noopener" data-en="Notify me">Avísame cuando esté</a>
       </div>
     </div>
   </div>
@@ -525,48 +561,42 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ VIDEOS / PROCESO EN VIVO ============ -->
 <section class="videos" id="videos">
   <div class="wrap">
-    <p class="kicker reveal">Detrás de cámaras</p>
-    <h2 class="titulo-seccion reveal">Nuestro proceso en video</h2>
-    <p class="sub-seccion reveal">Aquí podrás ver cómo nace cada decoración: la preparación previa, la creación de cada arreglo y el espacio integrado en total armonía. Toca cualquier video para reproducirlo aquí mismo.</p>
+    <p class="kicker reveal" data-en="Behind the scenes">Detrás de cámaras</p>
+    <h2 class="titulo-seccion reveal" data-en="Our process on video">Nuestro proceso en video</h2>
+    <p class="sub-seccion reveal" data-en="See how each décor comes to life: the preparation, the making of each arrangement and the finished space in full harmony. Tap any video to play it right here.">Aquí podrás ver cómo nace cada decoración: la preparación previa, la creación de cada arreglo y el espacio integrado en total armonía. Toca cualquier video para reproducirlo aquí mismo.</p>
     <div class="vid-grid reveal">
       <button class="vid" type="button"
         data-video="https://raw.githubusercontent.com/zacapafloral/zacapa-floral-web/refs/heads/main/Videos/Video%201.mp4"
         data-fallback="Videos/Video%201.mp4"
         data-poster="img/video-1-poster.webp"
-        data-title="El arte de la preparación"
-        data-desc="Selección de flores, follajes y telas que preparan el escenario antes del montaje."
-        aria-label="Ver video: El arte de la preparación">
-        <picture class="vid-bg"><source srcset="img/video-1-thumb.webp" type="image/webp"><img src="img/video-1-thumb.jpg" alt="Preparación previa de flores y follajes en Zacapa Floral" loading="lazy" width="540" height="900"></picture>
-        <span class="badge">Ver video</span>
+        aria-label="Ver video: El arte de la preparación" data-en-aria-label="Watch video: The art of preparation">
+        <picture class="vid-bg"><source srcset="img/video-1-thumb.webp" type="image/webp"><img src="img/video-1-thumb.jpg" alt="Preparación previa de flores y follajes en Zacapa Floral" data-en-alt="Preparing flowers and foliage at Zacapa Floral" loading="lazy" width="540" height="900"></picture>
+        <span class="badge" data-en="Watch video">Ver video</span>
         <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></span>
-        <h4>El arte de la preparación</h4>
-        <p>Selección de flores, follajes y telas que preparan el escenario antes del montaje.</p>
+        <h4 data-en="The art of preparation">El arte de la preparación</h4>
+        <p data-en="Choosing the flowers, foliage and fabrics that set the stage before setup.">Selección de flores, follajes y telas que preparan el escenario antes del montaje.</p>
       </button>
       <button class="vid" type="button"
         data-video="https://raw.githubusercontent.com/zacapafloral/zacapa-floral-web/refs/heads/main/Videos/video%202.mp4"
         data-fallback="Videos/video%202.mp4"
         data-poster="img/video-2-poster.webp"
-        data-title="Así nace un arreglo floral"
-        data-desc="De la base firme al último detalle, dando altura, equilibrio y vida flor por flor."
-        aria-label="Ver video: Así nace un arreglo floral">
-        <picture class="vid-bg"><source srcset="img/video-2-thumb.webp" type="image/webp"><img src="img/video-2-thumb.jpg" alt="Creación paso a paso de un arreglo floral en Zacapa Floral" loading="lazy" width="540" height="900"></picture>
-        <span class="badge">Ver video</span>
+        aria-label="Ver video: Así nace un arreglo floral" data-en-aria-label="Watch video: How a floral arrangement is born">
+        <picture class="vid-bg"><source srcset="img/video-2-thumb.webp" type="image/webp"><img src="img/video-2-thumb.jpg" alt="Creación paso a paso de un arreglo floral en Zacapa Floral" data-en-alt="Step-by-step creation of a floral arrangement at Zacapa Floral" loading="lazy" width="540" height="900"></picture>
+        <span class="badge" data-en="Watch video">Ver video</span>
         <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></span>
-        <h4>Así nace un arreglo floral</h4>
-        <p>De la base firme al último detalle, dando altura, equilibrio y vida flor por flor.</p>
+        <h4 data-en="How a floral arrangement is born">Así nace un arreglo floral</h4>
+        <p data-en="From a firm base to the final detail, adding height, balance and life flower by flower.">De la base firme al último detalle, dando altura, equilibrio y vida flor por flor.</p>
       </button>
       <button class="vid" type="button"
         data-video="https://raw.githubusercontent.com/zacapafloral/zacapa-floral-web/refs/heads/main/Videos/Video%203.mp4"
         data-fallback="Videos/Video%203.mp4"
         data-poster="img/video-3-poster.webp"
-        data-title="Así luce un espacio integrado"
-        data-desc="Cada arreglo, color y textura unidos por Zacapa Floral para crear recuerdos."
-        aria-label="Ver video: Así luce un espacio integrado">
-        <picture class="vid-bg"><source srcset="img/video-3-thumb.webp" type="image/webp"><img src="img/video-3-thumb.jpg" alt="Espacio transformado e integrado por Zacapa Floral" loading="lazy" width="540" height="900"></picture>
-        <span class="badge">Ver video</span>
+        aria-label="Ver video: Así luce un espacio integrado" data-en-aria-label="Watch video: How a finished space looks">
+        <picture class="vid-bg"><source srcset="img/video-3-thumb.webp" type="image/webp"><img src="img/video-3-thumb.jpg" alt="Espacio transformado e integrado por Zacapa Floral" data-en-alt="Space transformed by Zacapa Floral" loading="lazy" width="540" height="900"></picture>
+        <span class="badge" data-en="Watch video">Ver video</span>
         <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></span>
-        <h4>Así luce un espacio integrado</h4>
-        <p>Cada arreglo, color y textura unidos por Zacapa Floral para crear recuerdos.</p>
+        <h4 data-en="How a finished space looks">Así luce un espacio integrado</h4>
+        <p data-en="Every arrangement, color and texture brought together by Zacapa Floral to create memories.">Cada arreglo, color y textura unidos por Zacapa Floral para crear recuerdos.</p>
       </button>
     </div>
   </div>
@@ -575,29 +605,29 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ PROCESO ============ -->
 <section id="proceso">
   <div class="wrap">
-    <p class="kicker reveal">Cómo trabajamos</p>
-    <h2 class="titulo-seccion reveal">De tu idea a la emoción, en 5 pasos</h2>
-    <p class="sub-seccion reveal">Nuestro proceso es el mismo que viviste al bajar por esta página: escucharte, preparar, crear, transformar y entregarte una emoción.</p>
+    <p class="kicker reveal" data-en="How we work">Cómo trabajamos</p>
+    <h2 class="titulo-seccion reveal" data-en="From your idea to the emotion, in 5 steps">De tu idea a la emoción, en 5 pasos</h2>
+    <p class="sub-seccion reveal" data-en="Our process is the same one you experienced scrolling down this page: listening to you, preparing, creating, transforming and delivering an emotion.">Nuestro proceso es el mismo que viviste al bajar por esta página: escucharte, preparar, crear, transformar y entregarte una emoción.</p>
     <div class="pasos">
       <div class="paso reveal">
         <span class="paso-num">1</span>
-        <div><h3>Escuchar la idea</h3><p>Nos reunimos contigo (presencial o por WhatsApp) para conocer lo que imaginas, tus gustos y tus necesidades, y diseñamos la propuesta de colores, flores y elementos.</p></div>
+        <div><h3 data-en="Listening to your idea">Escuchar la idea</h3><p data-en="We meet with you (in person or on WhatsApp) to learn what you imagine, what you love and what you need, and we design a proposal of colors, flowers and elements.">Nos reunimos contigo (presencial o por WhatsApp) para conocer lo que imaginas, tus gustos y tus necesidades, y diseñamos la propuesta de colores, flores y elementos.</p></div>
       </div>
       <div class="paso reveal">
         <span class="paso-num">2</span>
-        <div><h3>Comprar con propósito</h3><p>Coordinamos con nuestros proveedores con anticipación para conseguir flores naturales frescas y materiales de calidad, sin desperdicios.</p></div>
+        <div><h3 data-en="Buying with purpose">Comprar con propósito</h3><p data-en="We coordinate with our suppliers ahead of time to source fresh natural flowers and quality materials, without waste.">Coordinamos con nuestros proveedores con anticipación para conseguir flores naturales frescas y materiales de calidad, sin desperdicios.</p></div>
       </div>
       <div class="paso reveal">
         <span class="paso-num">3</span>
-        <div><h3>Crear y preparar</h3><p>Preparamos todo con antelación: limpiamos las flores, armamos las bases y pre-montamos telas y elementos decorativos.</p></div>
+        <div><h3 data-en="Creating and preparing">Crear y preparar</h3><p data-en="We prepare everything in advance: we clean the flowers, build the bases and pre-assemble fabrics and decorative elements.">Preparamos todo con antelación: limpiamos las flores, armamos las bases y pre-montamos telas y elementos decorativos.</p></div>
       </div>
       <div class="paso reveal">
         <span class="paso-num">4</span>
-        <div><h3>Transformar el espacio</h3><p>El día del evento realizamos el montaje final: la flor se convierte en protagonista y el espacio común se vuelve exclusivo y personal.</p></div>
+        <div><h3 data-en="Transforming the space">Transformar el espacio</h3><p data-en="On the day of the event we complete the final setup: flowers take center stage and an ordinary space becomes exclusive and personal.">El día del evento realizamos el montaje final: la flor se convierte en protagonista y el espacio común se vuelve exclusivo y personal.</p></div>
       </div>
       <div class="paso reveal">
         <span class="paso-num">5</span>
-        <div><h3>Entregar una emoción</h3><p>Te presentamos el resultado y nos aseguramos de que supere tus expectativas: que tu idea se convierta en un recuerdo que perdure.</p></div>
+        <div><h3 data-en="Delivering an emotion">Entregar una emoción</h3><p data-en="We present the result and make sure it exceeds your expectations, so your idea becomes a lasting memory.">Te presentamos el resultado y nos aseguramos de que supere tus expectativas: que tu idea se convierta en un recuerdo que perdure.</p></div>
       </div>
     </div>
   </div>
@@ -608,38 +638,38 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
   <div class="wrap">
     <div class="duo">
       <div class="reveal">
-        <p class="kicker" style="justify-content:flex-start">Quiénes somos</p>
-        <h2>El arte de crear lo extraordinario</h2>
-        <p>Zacapa Floral nace de una historia familiar y de una pasión que creció con el tiempo hasta convertirse en una forma de crear.</p>
-        <p style="margin-top:14px">Desde Nahuizalco, Sonsonate, desarrollamos una propuesta que une alta floristería, diseño floral y decoración integral, creando composiciones y ambientes pensados para cada ocasión.</p>
-        <p style="margin-top:14px">No se trata solo de colocar flores. Diseñamos atmósferas, cuidamos cada detalle y transformamos espacios en experiencias que permanecen en la memoria.</p>
-        <p style="margin-top:14px">Trabajamos con flores naturales y artificiales, materiales cuidadosamente seleccionados y producción propia para mantener el control sobre cada etapa: desde la idea inicial hasta el montaje final.</p>
-        <p style="margin-top:14px">En Zacapa Floral, creemos que cada celebración merece tener una identidad propia. Por eso, no seguimos simplemente tendencias: interpretamos las ideas de nuestros clientes y las convertimos en algo extraordinario.</p>
-        <p class="firma">— Marlon Zacapa · Fundador</p>
+        <p class="kicker" style="justify-content:flex-start" data-en="Who we are">Quiénes somos</p>
+        <h2 data-en="The art of creating the extraordinary">El arte de crear lo extraordinario</h2>
+        <p data-en="Zacapa Floral was born from a family story and a passion that grew over time into a way of creating.">Zacapa Floral nace de una historia familiar y de una pasión que creció con el tiempo hasta convertirse en una forma de crear.</p>
+        <p style="margin-top:14px" data-en="From Nahuizalco, Sonsonate, we bring together fine floristry, floral design and full-service décor, creating compositions and settings designed for each occasion.">Desde Nahuizalco, Sonsonate, desarrollamos una propuesta que une alta floristería, diseño floral y decoración integral, creando composiciones y ambientes pensados para cada ocasión.</p>
+        <p style="margin-top:14px" data-en="It’s not just about placing flowers. We design atmospheres, care for every detail and transform spaces into experiences that stay in your memory.">No se trata solo de colocar flores. Diseñamos atmósferas, cuidamos cada detalle y transformamos espacios en experiencias que permanecen en la memoria.</p>
+        <p style="margin-top:14px" data-en="We work with natural and artificial flowers, carefully selected materials and in-house production to stay in control of every stage, from the first idea to the final setup.">Trabajamos con flores naturales y artificiales, materiales cuidadosamente seleccionados y producción propia para mantener el control sobre cada etapa: desde la idea inicial hasta el montaje final.</p>
+        <p style="margin-top:14px" data-en="At Zacapa Floral, we believe every celebration deserves its own identity. That’s why we don’t simply follow trends: we interpret our clients’ ideas and turn them into something extraordinary.">En Zacapa Floral, creemos que cada celebración merece tener una identidad propia. Por eso, no seguimos simplemente tendencias: interpretamos las ideas de nuestros clientes y las convertimos en algo extraordinario.</p>
+        <p class="firma" data-en="— Marlon Zacapa · Founder">— Marlon Zacapa · Fundador</p>
       </div>
-      <div class="duo-foto reveal"><picture><source srcset="img/duo-historia.webp" type="image/webp"><img src="img/duo-historia.jpg" alt="Decoración floral de Zacapa Floral" loading="lazy"></picture></div>
+      <div class="duo-foto reveal"><picture><source srcset="img/duo-historia.webp" type="image/webp"><img src="img/duo-historia.jpg" alt="Decoración floral de Zacapa Floral" data-en-alt="Floral décor by Zacapa Floral" loading="lazy"></picture></div>
     </div>
 
     <div class="mvv">
       <div class="mvv-card reveal">
-        <h3>◈ Misión</h3>
-        <p>Transformamos sentimientos, ideas y sueños en experiencias que se pueden vivir, creando recuerdos memorables a través de la decoración de eventos y alta floristería que hacen que cada momento tenga un significado especial.</p>
+        <h3 data-en="◈ Mission">◈ Misión</h3>
+        <p data-en="We transform feelings, ideas and dreams into experiences you can live, creating lasting memories through event décor and fine floristry that give every moment special meaning.">Transformamos sentimientos, ideas y sueños en experiencias que se pueden vivir, creando recuerdos memorables a través de la decoración de eventos y alta floristería que hacen que cada momento tenga un significado especial.</p>
       </div>
       <div class="mvv-card reveal">
-        <h3>◈ Visión</h3>
-        <p>Ser la empresa decoradora de eventos y alta floristería con mayor proyección y reconocimiento a nivel occidental, distinguidos por nuestra capacidad estratégica para transformar cada celebración en una historia digna de recordar.</p>
+        <h3 data-en="◈ Vision">◈ Visión</h3>
+        <p data-en="To be the leading and most recognized event décor and fine floristry company in western El Salvador, known for our strategic ability to transform every celebration into a story worth remembering.">Ser la empresa decoradora de eventos y alta floristería con mayor proyección y reconocimiento a nivel occidental, distinguidos por nuestra capacidad estratégica para transformar cada celebración en una historia digna de recordar.</p>
       </div>
     </div>
 
-    <p class="kicker reveal">Nuestros valores</p>
+    <p class="kicker reveal" data-en="Our values">Nuestros valores</p>
     <div class="valores reveal">
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><b>Creatividad</b><span>Damos vida a ideas únicas</span></div>
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><b>Integridad</b><span>Lo correcto, siempre</span></div>
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 2 13 2 8.7 2 5.8 4.2 3.5 7 3.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 2.8 0 5 2.3 5 5.2 0 4.3-5 7.8-10 12.3z"/></svg><b>Pasión</b><span>El corazón en cada creación</span></div>
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/></svg><b>Calidad</b><span>Cada detalle importa</span></div>
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-5M12 21a9 9 0 100-18 9 9 0 000 18z"/></svg><b>Compromiso</b><span>Tu sueño es nuestro</span></div>
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-7 2.5-7 6 0 2 1 3.8 2.7 4.9L7 19l4-2c.3 0 .7.1 1 .1 4 0 7-2.5 7-6s-3-8.1-7-8.1z"/></svg><b>Empatía</b><span>Escuchamos lo que quieres expresar</span></div>
-      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8L18.2 21 12 17.4 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><b>Excelencia</b><span>Superar, no solo cumplir</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><b data-en="Creativity">Creatividad</b><span data-en="We bring unique ideas to life">Damos vida a ideas únicas</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><b data-en="Integrity">Integridad</b><span data-en="Doing what’s right, always">Lo correcto, siempre</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 2 13 2 8.7 2 5.8 4.2 3.5 7 3.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 2.8 0 5 2.3 5 5.2 0 4.3-5 7.8-10 12.3z"/></svg><b data-en="Passion">Pasión</b><span data-en="Our heart in every creation">El corazón en cada creación</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/></svg><b data-en="Quality">Calidad</b><span data-en="Every detail matters">Cada detalle importa</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-5M12 21a9 9 0 100-18 9 9 0 000 18z"/></svg><b data-en="Commitment">Compromiso</b><span data-en="Your dream is ours">Tu sueño es nuestro</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-7 2.5-7 6 0 2 1 3.8 2.7 4.9L7 19l4-2c.3 0 .7.1 1 .1 4 0 7-2.5 7-6s-3-8.1-7-8.1z"/></svg><b data-en="Empathy">Empatía</b><span data-en="We listen to what you want to express">Escuchamos lo que quieres expresar</span></div>
+      <div class="valor"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8L18.2 21 12 17.4 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg><b data-en="Excellence">Excelencia</b><span data-en="Exceeding, not just delivering">Superar, no solo cumplir</span></div>
     </div>
   </div>
 </section>
@@ -647,14 +677,14 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ COMPROMISO AMBIENTAL ============ -->
 <section class="ambiente" id="ambiente">
   <div class="wrap">
-    <p class="kicker reveal">Compromiso ambiental</p>
-    <h2 class="titulo-seccion reveal">Belleza que respeta la naturaleza</h2>
-    <p class="sub-seccion reveal">Trabajamos con flores, por eso las cuidamos. Nuestro compromiso está presente en cada etapa del servicio.</p>
+    <p class="kicker reveal" data-en="Environmental commitment">Compromiso ambiental</p>
+    <h2 class="titulo-seccion reveal" data-en="Beauty that respects nature">Belleza que respeta la naturaleza</h2>
+    <p class="sub-seccion reveal" data-en="We work with flowers, so we take care of them. Our commitment is present at every stage of our service.">Trabajamos con flores, por eso las cuidamos. Nuestro compromiso está presente en cada etapa del servicio.</p>
     <div class="amb-grid reveal">
-      <div class="amb"><b>Reutilizamos</b><span>Estructuras, telas y bases de madera y hierro sirven para múltiples eventos, no para un solo uso.</span></div>
-      <div class="amb"><b>Compramos con medida</b><span>Adquirimos flores e insumos según la necesidad real de cada evento, evitando desperdicios.</span></div>
-      <div class="amb"><b>Compostamos</b><span>Los residuos de flores naturales se destinan al compostaje siempre que sea posible.</span></div>
-      <div class="amb"><b>Digitalizamos</b><span>Cotizaciones, propuestas y catálogos viajan en digital, reduciendo el papel impreso.</span></div>
+      <div class="amb"><b data-en="We reuse">Reutilizamos</b><span data-en="Structures, fabrics and wood and iron bases serve many events, not just one.">Estructuras, telas y bases de madera y hierro sirven para múltiples eventos, no para un solo uso.</span></div>
+      <div class="amb"><b data-en="We buy mindfully">Compramos con medida</b><span data-en="We purchase flowers and supplies based on what each event really needs, avoiding waste.">Adquirimos flores e insumos según la necesidad real de cada evento, evitando desperdicios.</span></div>
+      <div class="amb"><b data-en="We compost">Compostamos</b><span data-en="Natural flower waste is composted whenever possible.">Los residuos de flores naturales se destinan al compostaje siempre que sea posible.</span></div>
+      <div class="amb"><b data-en="We go digital">Digitalizamos</b><span data-en="Quotes, proposals and catalogs are sent digitally, reducing printed paper.">Cotizaciones, propuestas y catálogos viajan en digital, reduciendo el papel impreso.</span></div>
     </div>
   </div>
 </section>
@@ -662,24 +692,24 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ TESTIMONIOS ============ -->
 <section id="testimonios">
   <div class="wrap">
-    <p class="kicker reveal">Lo que viven nuestros clientes</p>
-    <h2 class="titulo-seccion reveal">Emociones que hablan por nosotros</h2>
+    <p class="kicker reveal" data-en="What our clients experience">Lo que viven nuestros clientes</p>
+    <h2 class="titulo-seccion reveal" data-en="Emotions that speak for us">Emociones que hablan por nosotros</h2>
     <p class="sub-seccion reveal">&nbsp;</p>
     <div class="testi-grid">
       <div class="testi destacada reveal">
         <div class="estrellas">★★★★★</div>
-        <p>En una de nuestras decoraciones, una invitada lloró de emoción al ver lo hermoso que estaba el espacio. Ese momento lo resume todo: no entregamos flores, entregamos recuerdos.</p>
-        <b>— Equipo Zacapa Floral</b>
+        <p data-en="At one of our events, a guest was moved to tears when she saw how beautiful the space looked. That moment says it all: we don’t deliver flowers, we deliver memories.">En una de nuestras decoraciones, una invitada lloró de emoción al ver lo hermoso que estaba el espacio. Ese momento lo resume todo: no entregamos flores, entregamos recuerdos.</p>
+        <b data-en="— The Zacapa Floral team">— Equipo Zacapa Floral</b>
       </div>
       <div class="testi reveal">
         <div class="estrellas">★★★★★</div>
-        <p>“El altar quedó precioso, tal como lo soñamos. Se nota el cariño en cada detalle. La familia entera quedó encantada.”</p>
-        <b>— Cliente, celebración religiosa</b>
+        <p data-en="“The altar was beautiful, just as we dreamed it. You can see the love in every detail. The whole family was delighted.”">“El altar quedó precioso, tal como lo soñamos. Se nota el cariño en cada detalle. La familia entera quedó encantada.”</p>
+        <b data-en="— Client, religious celebration">— Cliente, celebración religiosa</b>
       </div>
       <div class="testi reveal">
         <div class="estrellas">★★★★★</div>
-        <p>“Cada detalle estuvo cuidadosamente pensado. El resultado superó nuestras expectativas y creó un ambiente hermoso e inolvidable.”</p>
-        <b>— Cliente, evento familiar</b>
+        <p data-en="“Every detail was carefully thought out. The result exceeded our expectations and created a beautiful, unforgettable atmosphere.”">“Cada detalle estuvo cuidadosamente pensado. El resultado superó nuestras expectativas y creó un ambiente hermoso e inolvidable.”</p>
+        <b data-en="— Client, family event">— Cliente, evento familiar</b>
       </div>
     </div>
   </div>
@@ -688,41 +718,41 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ CONFIGURADOR ============ -->
 <section class="config" id="configurador">
   <div class="wrap">
-    <p class="kicker reveal">Diseña tu evento</p>
-    <h2 class="titulo-seccion reveal">Arma tu cotización en 3 pasos</h2>
-    <p class="sub-seccion reveal">Elige, toca un botón y tu idea nos llega lista por WhatsApp. Sin formularios largos, sin esperas.</p>
+    <p class="kicker reveal" data-en="Design your event">Diseña tu evento</p>
+    <h2 class="titulo-seccion reveal" data-en="Build your quote in 3 steps">Arma tu cotización en 3 pasos</h2>
+    <p class="sub-seccion reveal" data-en="Choose, tap a button and your idea reaches us on WhatsApp, ready to go. No long forms, no waiting.">Elige, toca un botón y tu idea nos llega lista por WhatsApp. Sin formularios largos, sin esperas.</p>
     <div class="conf-box reveal">
       <div class="conf-paso">
-        <h3><span class="n">1</span> ¿Qué celebras?</h3>
+        <h3><span class="n">1</span> <span data-en="What are you celebrating?">¿Qué celebras?</span></h3>
         <div class="chips" id="chipsTipo">
-          <button class="chip">Boda</button><button class="chip">XV años</button><button class="chip">Cumpleaños</button><button class="chip">Baby shower</button><button class="chip">Corporativo</button><button class="chip">Religioso</button><button class="chip">Otro</button>
+          <button class="chip" data-en="Wedding">Boda</button><button class="chip" data-en="Quinceañera">XV años</button><button class="chip" data-en="Birthday">Cumpleaños</button><button class="chip">Baby shower</button><button class="chip" data-en="Corporate">Corporativo</button><button class="chip" data-en="Religious">Religioso</button><button class="chip" data-otro data-en="Other">Otro</button>
         </div>
-        <input type="text" class="conf-input" id="otroTipo" placeholder="Escribe qué celebras (ej. Aniversario, Graduación…)" maxlength="60" hidden>
+        <input type="text" class="conf-input" id="otroTipo" placeholder="Escribe qué celebras (ej. Aniversario, Graduación…)" data-en-placeholder="Tell us what you’re celebrating (e.g. Anniversary, Graduation…)" maxlength="60" hidden>
       </div>
       <div class="conf-paso">
-        <h3><span class="n">2</span> ¿Qué estilo imaginas?</h3>
+        <h3><span class="n">2</span> <span data-en="What style do you imagine?">¿Qué estilo imaginas?</span></h3>
         <div class="chips" id="chipsEstilo">
-          <button class="chip">Elegante</button><button class="chip">Premium</button><button class="chip">Romántico</button><button class="chip">Rústico</button><button class="chip">Moderno</button><button class="chip">Temático</button>
+          <button class="chip" data-en="Elegant">Elegante</button><button class="chip">Premium</button><button class="chip" data-en="Romantic">Romántico</button><button class="chip" data-en="Rustic">Rústico</button><button class="chip" data-en="Modern">Moderno</button><button class="chip" data-en="Themed">Temático</button>
         </div>
       </div>
       <div class="conf-paso">
-        <h3><span class="n">3</span> ¿Qué colores te enamoran?</h3>
+        <h3><span class="n">3</span> <span data-en="Which colors do you love?">¿Qué colores te enamoran?</span></h3>
         <div class="muestras" id="chipsColor">
-          <button class="muestra" data-color="Blanco y verde"><span class="puntos"><i style="background:#f5f2e8"></i><i style="background:#2f6b3f"></i></span>Blanco y verde</button>
-          <button class="muestra" data-color="Rosa y blanco"><span class="puntos"><i style="background:#e78bb0"></i><i style="background:#f7f3ee"></i></span>Rosa y blanco</button>
-          <button class="muestra" data-color="Rojo y dorado"><span class="puntos"><i style="background:#9c1420"></i><i style="background:#D6A342"></i></span>Rojo y dorado</button>
-          <button class="muestra" data-color="Vino y rosa"><span class="puntos"><i style="background:#6e1a2e"></i><i style="background:#d88ca2"></i></span>Vino y rosa</button>
-          <button class="muestra" data-color="Tonos pastel"><span class="puntos"><i style="background:#f3c6d3"></i><i style="background:#cfe3d4"></i></span>Tonos pastel</button>
-          <button class="muestra" data-color="Dorado y verde"><span class="puntos"><i style="background:#D6A342"></i><i style="background:#003020"></i></span>Dorado y verde</button>
-          <button class="muestra" data-color="Otro"><span class="puntos"><i style="background:linear-gradient(120deg,#e78bb0,#D6A342,#2f6b3f)"></i></span>Otro</button>
+          <button class="muestra"><span class="puntos"><i style="background:#f5f2e8"></i><i style="background:#2f6b3f"></i></span><span data-en="White and green">Blanco y verde</span></button>
+          <button class="muestra"><span class="puntos"><i style="background:#e78bb0"></i><i style="background:#f7f3ee"></i></span><span data-en="Pink and white">Rosa y blanco</span></button>
+          <button class="muestra"><span class="puntos"><i style="background:#9c1420"></i><i style="background:#D6A342"></i></span><span data-en="Red and gold">Rojo y dorado</span></button>
+          <button class="muestra"><span class="puntos"><i style="background:#6e1a2e"></i><i style="background:#d88ca2"></i></span><span data-en="Burgundy and pink">Vino y rosa</span></button>
+          <button class="muestra"><span class="puntos"><i style="background:#f3c6d3"></i><i style="background:#cfe3d4"></i></span><span data-en="Pastel tones">Tonos pastel</span></button>
+          <button class="muestra"><span class="puntos"><i style="background:#D6A342"></i><i style="background:#003020"></i></span><span data-en="Gold and green">Dorado y verde</span></button>
+          <button class="muestra" data-otro><span class="puntos"><i style="background:linear-gradient(120deg,#e78bb0,#D6A342,#2f6b3f)"></i></span><span data-en="Other">Otro</span></button>
         </div>
-        <input type="text" class="conf-input" id="otroColor" placeholder="Escribe el color o combinación que imaginas" maxlength="60" hidden>
+        <input type="text" class="conf-input" id="otroColor" placeholder="Escribe el color o combinación que imaginas" data-en-placeholder="Tell us the color or combination you imagine" maxlength="60" hidden>
       </div>
       <div class="conf-resumen">
-        <p>Tu evento soñado:</p>
-        <p class="ver" id="confTexto">Elige las 3 opciones de arriba ✦</p>
-        <small>Al enviar, tu idea llega directo a nuestro WhatsApp Business</small>
-        <a class="btn-oro" id="confBtn" href="#" style="opacity:.4;pointer-events:none">Enviar mi idea por WhatsApp</a>
+        <p data-en="Your dream event:">Tu evento soñado:</p>
+        <p class="ver" id="confTexto" data-en="Choose the 3 options above ✦">Elige las 3 opciones de arriba ✦</p>
+        <small data-en="When you send it, your idea goes straight to our WhatsApp Business">Al enviar, tu idea llega directo a nuestro WhatsApp Business</small>
+        <a class="btn-oro" id="confBtn" href="#" style="opacity:.4;pointer-events:none" data-en="Send my idea on WhatsApp">Enviar mi idea por WhatsApp</a>
       </div>
     </div>
   </div>
@@ -731,8 +761,8 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <!-- ============ CONTACTO ============ -->
 <section class="contacto" id="contacto">
   <div class="wrap">
-    <p class="kicker reveal">Hablemos</p>
-    <h2 class="titulo-seccion reveal">Tu evento empieza con un mensaje</h2>
+    <p class="kicker reveal" data-en="Let’s talk">Hablemos</p>
+    <h2 class="titulo-seccion reveal" data-en="Your event starts with a message">Tu evento empieza con un mensaje</h2>
     <p class="sub-seccion reveal">&nbsp;</p>
     <div class="cont-grid">
       <div class="reveal">
@@ -742,16 +772,16 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
         </div>
         <div class="cont-item">
           <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 6l9 7 9-7M3 6v12h18V6H3z"/></svg>
-          <div><b>Correo</b><span>zacapafloral@gmail.com</span></div>
+          <div><b data-en="Email">Correo</b><span>zacapafloral@gmail.com</span></div>
         </div>
         <div class="cont-item">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Ubicación</b><span>Nahuizalco, Sonsonate, El Salvador</span></div>
+          <div><b data-en="Location">Ubicación</b><span>Nahuizalco, Sonsonate, El Salvador</span></div>
         </div>
       </div>
       <div class="reveal">
-        <h3 style="font-size:.95rem;color:#fff;margin-bottom:8px">Síguenos y mira cada nuevo trabajo</h3>
-        <p style="font-size:.85rem;color:var(--humo)">Publicamos el proceso y el resultado de cada decoración en nuestras redes oficiales.</p>
+        <h3 style="font-size:.95rem;color:#fff;margin-bottom:8px" data-en="Follow us and see our latest work">Síguenos y mira cada nuevo trabajo</h3>
+        <p style="font-size:.85rem;color:var(--humo)" data-en="We share the process and the result of each décor on our official social media.">Publicamos el proceso y el resultado de cada decoración en nuestras redes oficiales.</p>
         <div class="redes">
           <a class="red" href="https://www.tiktok.com/@zacapafloral?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4c.6 2.6 2.4 4.5 5 5"/></svg></a>
           <a class="red" href="https://www.facebook.com/profile.php?id=61594466720487&locale=es_LA" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 00-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h2z"/></svg></a>
@@ -759,7 +789,7 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
           <a class="red" href="https://wa.me/50362922118" target="_blank" rel="noopener" title="WhatsApp Business" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg></a>
         </div>
         <div style="margin-top:40px">
-          <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener">Escríbenos ahora</a>
+          <a class="btn-oro" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%E2%80%99d%20like%20information%20about%20your%20services." target="_blank" rel="noopener" data-en="Message us now">Escríbenos ahora</a>
         </div>
       </div>
     </div>
@@ -770,15 +800,54 @@ footer .script{font-family:var(--script);color:var(--oro);font-size:1.3rem;lette
 <footer>
   <picture><source srcset="img/logo-horizontal.webp" type="image/webp"><img src="img/logo-horizontal.png" alt="Zacapa Floral" width="1320" height="400" loading="lazy"></picture>
   <p>Zacapa Floral · Nahuizalco, Sonsonate, El Salvador · © 2026
-  <span class="script">No decoramos espacios; transformamos emociones en recuerdos</span></p>
+  <span class="script" data-en="We don’t decorate spaces; we turn emotions into memories">No decoramos espacios; transformamos emociones en recuerdos</span></p>
 </footer>
 
 <!-- ============ BOTÓN FLOTANTE WHATSAPP ============ -->
-<a class="fab" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20vi%20su%20sitio%20web%20y%20quiero%20cotizar%20un%20evento." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" title="Cotiza por WhatsApp">
+<a class="fab" href="https://wa.me/50362922118?text=Hola%20Zacapa%20Floral%2C%20vi%20su%20sitio%20web%20y%20quiero%20cotizar%20un%20evento." data-en-href="https://wa.me/50362922118?text=Hello%20Zacapa%20Floral%2C%20I%20saw%20your%20website%20and%20I%E2%80%99d%20like%20a%20quote%20for%20an%20event." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" data-en-aria-label="Get a quote on WhatsApp" title="Cotiza por WhatsApp" data-en-title="Get a quote on WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.5 2.5.7 3.8.7 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.2 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.5-4.8-5.6-5-.2-.2-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.6 1.2 2.8.1.2.1.4 0 .7-.4.8-.9 1.2-.6 1.6.8 1.4 1.8 2.3 3.2 3 .4.2.6.2.8-.1.2-.2.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2 1 2.4 1.1.3.2.5.3.6.4.1.2.1.7-.1 1.4z"/></svg>
 </a>
 
 <script>
+/* ===== idioma (español / inglés) =====
+   El inglés va junto a cada texto en el HTML: data-en="..." (texto) y
+   data-en-alt, data-en-href, data-en-placeholder... (atributos).
+   Si cambias un texto en español, cambia también su data-en. */
+let idioma=document.documentElement.lang==='en'?'en':'es';
+const tr=(es,en)=>idioma==='en'?en:es;
+const ATRIBUTOS_EN=['alt','aria-label','content','href','placeholder','title'];
+function traducirPagina(){
+  document.documentElement.lang=idioma;
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(el._es===undefined)el._es=el.innerHTML;
+    el.innerHTML=tr(el._es,el.dataset.en);
+  });
+  ATRIBUTOS_EN.forEach(a=>document.querySelectorAll(`[data-en-${a}]`).forEach(el=>{
+    const guardado='_es_'+a;
+    if(el[guardado]===undefined)el[guardado]=el.getAttribute(a);
+    el.setAttribute(a,tr(el[guardado],el.getAttribute('data-en-'+a)));
+  }));
+  document.querySelectorAll('[data-idioma]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.idioma===idioma));
+}
+function cambiarIdioma(nuevo){
+  if(nuevo===idioma)return;
+  idioma=nuevo;
+  try{localStorage.setItem('idioma',nuevo)}catch(e){}
+  try{
+    const u=new URL(location.href);
+    if(nuevo==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');
+    history.replaceState(null,'',u);
+  }catch(e){}
+  /* mantener al visitante en la misma sección aunque cambie el largo de los textos */
+  const ancla=[...document.querySelectorAll('.hero,section')].filter(x=>x.getBoundingClientRect().top<=innerHeight/2).pop();
+  const antes=ancla?ancla.getBoundingClientRect().top:0;
+  traducirPagina();
+  pintarTabs();pintarGaleria(catActiva);actualizarConf();
+  if(ancla)scrollBy({top:ancla.getBoundingClientRect().top-antes,behavior:'instant'});
+}
+document.querySelectorAll('[data-idioma]').forEach(b=>b.addEventListener('click',()=>cambiarIdioma(b.dataset.idioma)));
+if(idioma==='en')traducirPagina();
+
 /* ===== encabezado al hacer scroll ===== */
 const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('solido',scrollY>40));
@@ -814,24 +883,25 @@ let arrastrando=false;
 ba.addEventListener('pointerdown',e=>{arrastrando=true;moverBa(e);ba.setPointerCapture(e.pointerId)});
 ba.addEventListener('pointermove',e=>arrastrando&&moverBa(e));
 addEventListener('pointerup',()=>arrastrando=false);
+addEventListener('pointercancel',()=>arrastrando=false);
 
 /* ===== galería por categorías (dinámica) ===== */
-/* El orden de este arreglo es el orden de las pestañas de la galería */
+/* El orden de este arreglo es el orden de las pestañas de la galería: [id, español, inglés] */
 const ORDEN_CATS=[
-  ["premium","Premium"],["bouquets","Bouquets"],["ambientaciones","Ambientaciones"],
-  ["jardineras","Jardineras"],["arcos","Arcos decorativos"],
-  ["frutales","Frutales"],["invitaciones","Invitaciones"],["religiosos","Religiosos"],
-  ["centros","Centros de mesa"],["mesa-honor","Mesa de honor"],["ramos","Ramos"],
-  ["pesames","Pésames"],["arreglos","Arreglos florales"],["obsequios","Obsequios"],["otros","Otros"]
+  ["premium","Premium","Premium"],["bouquets","Bouquets","Bouquets"],["ambientaciones","Ambientaciones","Event settings"],
+  ["jardineras","Jardineras","Planter arrangements"],["arcos","Arcos decorativos","Decorative arches"],
+  ["frutales","Frutales","Fruit arrangements"],["invitaciones","Invitaciones","Invitations"],["religiosos","Religiosos","Religious"],
+  ["centros","Centros de mesa","Centerpieces"],["mesa-honor","Mesa de honor","Head table"],["ramos","Ramos","Hand bouquets"],
+  ["pesames","Pésames","Sympathy flowers"],["arreglos","Arreglos florales","Floral arrangements"],["obsequios","Obsequios","Gifts"],["otros","Otros","Other"]
 ];
 /* Fotografías que van en formato horizontal y ocupan 2 columnas en pantallas grandes */
 const FOTOS_ANCHAS=new Set(["ambientaciones/ambientaciones-1","ambientaciones/ambientaciones-2"]);
-/* Texto alternativo propio (SEO + accesibilidad). Si no está aquí, se usa el genérico */
+/* Texto alternativo propio (SEO + accesibilidad): [español, inglés]. Si no está aquí, se usa el genérico */
 const ALT_FOTOS={
-  "bouquets/bouquets-1":"Bouquet de novia con rosas blancas y rosadas, eucalipto, gypsophila y perlas — Zacapa Floral",
-  "ambientaciones/ambientaciones-1":"Ambientación de altar con cortinas amarillas y arreglos florales blancos y amarillos — Zacapa Floral",
-  "ambientaciones/ambientaciones-2":"Ambientación para procesión religiosa con cortinas blancas, girasoles y arreglos florales — Zacapa Floral",
-  "frutal-4":"Arreglo frutal con uvas, manzanas, naranjas, peras y rosas blancas y rosadas — Zacapa Floral"
+  "bouquets/bouquets-1":["Bouquet de novia con rosas blancas y rosadas, eucalipto, gypsophila y perlas — Zacapa Floral","Bridal bouquet with white and pink roses, eucalyptus, baby’s breath and pearls — Zacapa Floral"],
+  "ambientaciones/ambientaciones-1":["Ambientación de altar con cortinas amarillas y arreglos florales blancos y amarillos — Zacapa Floral","Altar décor with yellow drapes and white and yellow floral arrangements — Zacapa Floral"],
+  "ambientaciones/ambientaciones-2":["Ambientación para procesión religiosa con cortinas blancas, girasoles y arreglos florales — Zacapa Floral","Religious procession décor with white drapes, sunflowers and floral arrangements — Zacapa Floral"],
+  "frutal-4":["Arreglo frutal con uvas, manzanas, naranjas, peras y rosas blancas y rosadas — Zacapa Floral","Fruit arrangement with grapes, apples, oranges, pears and white and pink roses — Zacapa Floral"]
 };
 /* [archivo (sin extensión), categoría] — agregar aquí las nuevas fotos.
    El archivo puede estar en img/ o en una subcarpeta: ["bouquets/bouquets-1","bouquets"].
@@ -917,29 +987,28 @@ function pintarGaleria(cat){
   rondaFotos(cat).forEach(([base])=>{
     const f=document.createElement('figure');f.className='foto';
     if(FOTOS_ANCHAS.has(base))f.classList.add('ancha');
-    const alt=ALT_FOTOS[base]||"Trabajo floral de Zacapa Floral";
+    const alt=tr(...(ALT_FOTOS[base]||["Trabajo floral de Zacapa Floral","Floral work by Zacapa Floral"]));
     f.innerHTML=`<picture><source srcset="img/${base}.webp" type="image/webp"><img src="img/${base}.jpg" alt="${alt}" loading="lazy"></picture>`;
     f.addEventListener('click',()=>abrirLb(f.querySelector('img')));
     grid.appendChild(f);
   });
 }
 const catsPresentes=new Set(FOTOS.map(f=>f[1]));
-let primerTab=null;
-ORDEN_CATS.forEach(([val,label])=>{
-  if(catsPresentes.has(val)&&primerTab===null)primerTab=val;
-});
-const mkTab=(val,label,activo)=>{
-  const b=document.createElement('button');b.className='tab'+(activo?' activo':'');
-  b.textContent=label;b.dataset.tab=val;
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('#tabsGaleria .tab').forEach(x=>x.classList.remove('activo'));
-    b.classList.add('activo');pintarGaleria(val);
+let catActiva='premium';
+function pintarTabs(){
+  tabsG.innerHTML='';
+  ORDEN_CATS.filter(([val])=>catsPresentes.has(val)).forEach(([val,es,en])=>{
+    const b=document.createElement('button');b.className='tab'+(val===catActiva?' activo':'');
+    b.textContent=tr(es,en);b.dataset.tab=val;
+    b.addEventListener('click',()=>{
+      tabsG.querySelectorAll('.tab').forEach(x=>x.classList.remove('activo'));
+      b.classList.add('activo');catActiva=val;pintarGaleria(val);
+    });
+    tabsG.appendChild(b);
   });
-  return b;
-};
-tabsG.appendChild(mkTab('premium','Premium',true));
-ORDEN_CATS.forEach(([val,label])=>{if(catsPresentes.has(val)&&val!=='premium')tabsG.appendChild(mkTab(val,label,false));});
-pintarGaleria('premium');
+}
+pintarTabs();
+pintarGaleria(catActiva);
 
 /* ===== cinta: 10 fotos premium destacadas ===== */
 /* ===== cinta: las 14 fotos elegidas por el dueño ===== */
@@ -1005,7 +1074,7 @@ addEventListener('keydown',e=>e.key==='Escape'&&cerrarLb());
       v.appendChild(sRespaldo);
     }
 
-    v.appendChild(document.createTextNode('Tu navegador no soporta la reproducción de video HTML5.'));
+    v.appendChild(document.createTextNode(tr('Tu navegador no soporta la reproducción de video HTML5.','Your browser does not support HTML5 video.')));
     return v;
   }
 
@@ -1033,7 +1102,7 @@ addEventListener('keydown',e=>e.key==='Escape'&&cerrarLb());
 
     vmRatio.classList.toggle('vertical', esVertical);
     vmBox.classList.toggle('vertical', esVertical);
-    vmTitle.textContent=titulo||'Detrás de cámaras · Zacapa Floral';
+    vmTitle.textContent=titulo||tr('Detrás de cámaras · Zacapa Floral','Behind the scenes · Zacapa Floral');
     vmDesc.textContent=desc||'';
     vmDesc.hidden=!desc;
 
@@ -1099,31 +1168,30 @@ addEventListener('keydown',e=>e.key==='Escape'&&cerrarLb());
 const sel={tipo:null,estilo:null,color:null};
 const otroTipo=document.getElementById('otroTipo'),otroColor=document.getElementById('otroColor');
 function marcar(grupo,btn,cls){document.querySelectorAll('#'+grupo+' .'+cls).forEach(c=>c.classList.remove('sel'));btn.classList.add('sel')}
-document.querySelectorAll('#chipsTipo .chip').forEach(c=>c.addEventListener('click',()=>{
-  sel.tipo=c.textContent;marcar('chipsTipo',c,'chip');
-  otroTipo.hidden=c.textContent!=='Otro';if(c.textContent==='Otro')try{otroTipo.focus({preventScroll:true})}catch(e){otroTipo.focus()}actualizarConf();
-}));
-document.querySelectorAll('#chipsEstilo .chip').forEach(c=>c.addEventListener('click',()=>{sel.estilo=c.textContent;marcar('chipsEstilo',c,'chip');actualizarConf()}));
-document.querySelectorAll('#chipsColor .muestra').forEach(c=>c.addEventListener('click',()=>{
-  sel.color=c.dataset.color;marcar('chipsColor',c,'muestra');
-  otroColor.hidden=c.dataset.color!=='Otro';if(c.dataset.color==='Otro')try{otroColor.focus({preventScroll:true})}catch(e){otroColor.focus()}actualizarConf();
-}));
+/* sel guarda el botón elegido; su texto se lee al momento, así sigue al idioma activo */
+function mostrarOtro(btn,campo){
+  campo.hidden=!('otro' in btn.dataset);
+  if(!campo.hidden)try{campo.focus({preventScroll:true})}catch(e){campo.focus()}
+}
+document.querySelectorAll('#chipsTipo .chip').forEach(c=>c.addEventListener('click',()=>{sel.tipo=c;marcar('chipsTipo',c,'chip');mostrarOtro(c,otroTipo);actualizarConf()}));
+document.querySelectorAll('#chipsEstilo .chip').forEach(c=>c.addEventListener('click',()=>{sel.estilo=c;marcar('chipsEstilo',c,'chip');actualizarConf()}));
+document.querySelectorAll('#chipsColor .muestra').forEach(c=>c.addEventListener('click',()=>{sel.color=c;marcar('chipsColor',c,'muestra');mostrarOtro(c,otroColor);actualizarConf()}));
 otroTipo.addEventListener('input',actualizarConf);
 otroColor.addEventListener('input',actualizarConf);
 function actualizarConf(){
+  if(!(sel.tipo&&sel.estilo&&sel.color))return;
   const t=document.getElementById('confTexto'),b=document.getElementById('confBtn');
-  const tipo=sel.tipo==='Otro'?(otroTipo.value.trim()||'Otro'):sel.tipo;
-  const color=sel.color==='Otro'?(otroColor.value.trim()||'Otro'):sel.color;
-  if(sel.tipo&&sel.estilo&&sel.color){
-    t.textContent=`${tipo} · Estilo ${sel.estilo.toLowerCase()} · ${color.toLowerCase()}`;
-    const msg=`Hola Zacapa Floral, vi su sitio web y quiero cotizar: ${tipo}, estilo ${sel.estilo}, en colores ${color}.`;
-    b.href='https://wa.me/50362922118?text='+encodeURIComponent(msg);
-    b.style.opacity=1;b.style.pointerEvents='auto';
-  }
+  const valor=(btn,campo)=>(campo&&'otro' in btn.dataset&&campo.value.trim())||btn.textContent.trim();
+  const tipo=valor(sel.tipo,otroTipo),estilo=valor(sel.estilo),color=valor(sel.color,otroColor);
+  t.textContent=tr(`${tipo} · Estilo ${estilo.toLowerCase()} · ${color.toLowerCase()}`,`${tipo} · ${estilo} style · ${color.toLowerCase()}`);
+  const msg=tr(`Hola Zacapa Floral, vi su sitio web y quiero cotizar: ${tipo}, estilo ${estilo}, en colores ${color}.`,
+    `Hello Zacapa Floral, I saw your website and I’d like a quote. Event: ${tipo}. Style: ${estilo}. Colors: ${color}.`);
+  b.href='https://wa.me/50362922118?text='+encodeURIComponent(msg);
+  b.style.opacity=1;b.style.pointerEvents='auto';
 }
 /* ===== FIX: siempre iniciar arriba (móvil y escritorio) ===== */
 (function(){
-  function irArriba(){ try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); } document.documentElement.scrollTop=0; document.body.scrollTop=0; }
+  function irArriba(){ if(window.yaNavega) return; try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); } document.documentElement.scrollTop=0; document.body.scrollTop=0; }
   try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
   if(location.hash) try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   // Capa anti-restauración: forzar arriba inmediatamente y en varios momentos clave
