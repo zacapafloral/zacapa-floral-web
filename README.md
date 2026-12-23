@@ -11,7 +11,8 @@ Contacto: zacapafloral@gmail.com · TikTok/Facebook/Instagram: @zacapafloral
 ## Características
 
 - 100% estático (HTML + CSS + JS en un solo `index.html`) — sin build, sin dependencias
-- Optimizado para celular, tablet y computadora (mobile-first, breakpoints 768px/1100px)
+- Optimizado para celular, tablet y computadora (mobile-first, breakpoints 768px/1100px/1180px)
+- Español e inglés con el botón **ES | EN** (enlace directo en inglés: `https://www.zacapafloral.com/?lang=en`)
 - Imágenes WebP con respaldo JPG (`<picture>`) — 43% más livianas
 - Slider interactivo "Antes / Después"
 - Galería por categorías (15 categorías: **Premium**, **Bouquets**, **Ambientaciones**, jardineras,
@@ -99,6 +100,10 @@ zacapa-floral-web/
 - **Dominio propio** (ej. `www.zacapafloral.com`): cómpralo y en Vercel ve a
   Project → Settings → Domains para conectarlo (gratis el SSL). Luego actualiza
   el `og:image` en `index.html` con la URL real.
+- **Textos en dos idiomas:** el inglés está junto a cada texto, en `data-en="..."`.
+  Si cambias un texto en español, cambia también su `data-en`. Los enlaces de WhatsApp,
+  textos alternativos, etc. usan `data-en-href`, `data-en-alt`… Las categorías de la
+  galería (`ORDEN_CATS`) y `ALT_FOTOS` llevan `español, inglés`.
 - **Redes sociales:** reemplaza los `href="#"` de TikTok, Facebook e Instagram
   (busca el comentario `Reemplazar href="#"` en `index.html`).
 - **Videos:** reemplaza las tarjetas "Próximamente" de la sección `#videos` por
